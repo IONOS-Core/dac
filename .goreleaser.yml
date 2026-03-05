@@ -1,0 +1,48 @@
+version: 2
+project_name: dac
+
+builds:
+  - id: dac
+    main: ./cmd/dac/main.go
+    mod_timestamp: '{{ .CommitTimestamp }}'
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
+    tags:
+      - osusergo
+      - netgo
+    goos:
+      - linux
+    goarch:
+      - amd64
+    binary: '{{ .ProjectName }}'
+
+archives:
+  - id: dac
+    name_template: '{{ .ProjectName }}-{{ .Version }}-{{ .Os }}-{{ .Arch }}'
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+
+source:
+  enabled: true
+  prefix_template: "{{ .ProjectName }}-{{ .Version }}/"
+
+checksum:
+  name_template: '{{ .ProjectName }}-{{ .Version }}-SHA256SUMS'
+  algorithm: sha256
+   
+release:
+  prerelease: auto
+  mode: append
+  header: |
+    ## [{{ .Tag }}] ({{ .Date }})
+
+# If you want to manually examine the release before it's live, uncomment this line:
+# draft: true
+changelog:
+  sort: asc
+  disable: false
+  

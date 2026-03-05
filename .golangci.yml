@@ -1,0 +1,64 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - bidichk
+    - bodyclose
+    - copyloopvar
+    - cyclop
+    - dupl
+    - err113
+    - errname
+    - embeddedstructfieldcheck
+    - funcorder
+    - funlen
+    - godox
+    - gocritic
+    - goconst
+    - gosec
+    #- gosimple
+    - goprintffuncname
+    - govet
+    - iface
+    #- modernize
+    - nlreturn
+    - perfsprint
+    - prealloc
+    - recvcheck
+    - sloglint
+    - sqlclosecheck
+    - unconvert
+    - unqueryvet
+    - usestdlibvars
+  settings:
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: package-comments
+          disabled: true
+        - name: line-length-limit
+          arguments: [120]
+        - name: exported
+          disabled: true
+    govet:
+      enable-all: true
+  exclusions:
+    paths:
+      - vendor/
+
+formatters:
+  enable:
+    - gci
+    - goimports
+
+issues:
+  uniq-by-line: true
+
+run:
+  concurrency: 4
+  timeout: 5m
+  tests: true
+  modules-download-mode: mod
+  allow-parallel-runners: true
+

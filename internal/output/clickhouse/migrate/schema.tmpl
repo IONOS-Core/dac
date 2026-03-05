@@ -1,0 +1,45 @@
+  CREATE TABLE IF NOT EXISTS {{.tableName}} (
+    PacketTime DateTime64 CODEC(DoubleDelta),
+    IndexTime DateTime64 CODEC(DoubleDelta),
+    Server LowCardinality(String) CODEC(ZSTD(1)),
+    IPVersion Enum8('IPv4' = 4, 'IPv6' = 6),
+    SrcIP IPv6 CODEC(ZSTD(1)),
+    DstIP IPv6 CODEC(ZSTD(1)),
+    Protocol Enum8('UDP' = 17, 'TCP' = 6),
+    Response Bool,
+    OpCode UInt8,
+    Class UInt16,
+    Type UInt16,
+    Edns0Present Bool,
+    DoBit Bool,
+    ResponseCode UInt16,
+    Question String CODEC(ZSTD(1)),
+    Size UInt16,
+    SrcPort UInt16,
+    DstPort UInt16,
+    MessageID UInt16,
+    AuthoritativeAnswer Bool,
+    Truncated Bool,
+    RecursionDesired Bool,
+    RecursionAvailable Bool,
+    ZFlag Bool,
+    AuthenticatedData Bool,
+    CheckingDisabled Bool,
+    CompactAnswers Bool,
+    Delegation Bool,
+    QuestionJson JSON,
+    AnswerJson JSON,
+    NsJson JSON,
+    ExtraJson JSON,
+    EdnsOptionsJson JSON,
+    DNSCookiePresent Bool,
+    EdnsClientSubnetPresent Bool,
+    EdnsUdpMessageSize UInt16,
+  )
+  ENGINE = MergeTree()
+  PARTITION BY toYYYYMMDD(PacketTime)
+  PRIMARY KEY (toStartOfHour(PacketTime), Server, reverse(Question), toUnixTimestamp(PacketTime))
+  ORDER BY (toStartOfHour(PacketTime), Server,  reverse(Question), toUnixTimestamp(PacketTime))
+  SAMPLE BY toUnixTimestamp(PacketTime)
+  TTL toDate(PacketTime) + INTERVAL 7 DAY
+  SETTINGS index_granularity = 8192, output_format_native_write_json_as_string = 1;
