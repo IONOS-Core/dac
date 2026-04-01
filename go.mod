@@ -3,7 +3,7 @@ module github.com/IONOS-Core/dac
 go 1.25.7
 
 require (
-	codeberg.org/miekg/dns v0.6.65
+	codeberg.org/miekg/dns v0.6.70
 	github.com/ClickHouse/ch-go v0.71.0
 	github.com/goccy/go-json v0.10.5
 	github.com/gopacket/gopacket v1.5.0
