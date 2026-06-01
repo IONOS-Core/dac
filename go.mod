@@ -6,7 +6,7 @@ require (
 	codeberg.org/miekg/dns v0.6.65
 	github.com/ClickHouse/ch-go v0.71.0
 	github.com/goccy/go-json v0.10.5
-	github.com/gopacket/gopacket v1.5.0
+	github.com/gopacket/gopacket v1.6.0
 	github.com/stretchr/testify v1.11.1
 	go.uber.org/mock v0.6.0
 )
